@@ -1,12 +1,15 @@
-function Init {
+function Init
+{
     param (
         [switch]$Blend,
         [string]$FileName = "my_scene.blend"
     )
 
-    if ($Blend) {
+    if ($Blend)
+    {
         # Ensure filename ends with .blend
-        if (-not $FileName.EndsWith(".blend")) {
+        if (-not $FileName.EndsWith(".blend"))
+        {
             $FileName += ".blend"
         }
 
@@ -28,8 +31,8 @@ print(f"Saved blend to: {filepath}")
 
         # Launch Blender GUI with the script and keep it open
         Start-Process blender -ArgumentList "--python", "`"$tempFile`""
-    }
-    else {
+    } else
+    {
         Write-Output "Use -Blend to initialize a new blend file. Example: Init -Blend -FileName MyProject"
     }
 }

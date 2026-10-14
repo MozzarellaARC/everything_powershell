@@ -46,8 +46,8 @@ function imageto {
 
 	# NOTE: -Include without -Recurse can silently return nothing unless the -Path has a wildcard.
 	# To avoid that pitfall we enumerate then filter by extension.
-	$files = Get-ChildItem -LiteralPath $resolvedPath -File -Recurse:$Recurse -ErrorAction SilentlyContinue |
-		Where-Object { $_.Extension -match '\.(jpg|jpeg|png|webp|gif|bmp|tif|tiff|avif|heic)$' }
+	$files = @(Get-ChildItem -LiteralPath $resolvedPath -File -Recurse:$Recurse -ErrorAction SilentlyContinue |
+		Where-Object { $_.Extension -match '\.(jpg|jpeg|png|webp|gif|bmp|tif|tiff|avif|heic)$' })
 	if (-not $files) { Write-Warning 'No images found.'; return }
 	$total = $files.Count
 
@@ -65,7 +65,7 @@ function imageto {
 		if ($unsupportedSources) {
 			$preview = ($unsupportedSources | Select-Object -First 5 -ExpandProperty Name) -join ', '
 			Write-Warning "Skipping unsupported source formats without ImageMagick: $preview"
-			$files = $files | Where-Object { ($_.Extension.TrimStart('.').ToLower()) -in $basicDecodable }
+			$files = @($files | Where-Object { ($_.Extension.TrimStart('.').ToLower()) -in $basicDecodable })
 			if (-not $files) { Write-Warning 'No convertible images with current fallback.'; return }
 		}
 		# Load System.Drawing for basic formats
@@ -81,9 +81,7 @@ function imageto {
 		$file = $files[$index]
 		$countTotal++
 		if (-not $NoProgress) {
-			$percent = [int](($index / [double]$total) * 100)
-			$stat = "Processing $($index+1)/$total : $($file.Name)"
-			Write-Progress -Activity 'Converting images' -Status $stat -PercentComplete $percent
+			Write-Host "[$($index+1)/$total] $($file.Name)" -ForegroundColor Gray
 		}
 		$currentExt = $file.Extension.TrimStart('.')
 		if ($currentExt.ToLower() -eq $Format.Trim('.')) {

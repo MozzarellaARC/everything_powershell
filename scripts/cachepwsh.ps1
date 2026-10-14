@@ -222,12 +222,12 @@ function Test-InWorkspace
         [string]$WorkspaceRoot
     )
 
-    $fullPath = if ([System.IO.Path]::IsPathRooted($Path))
+    if ([System.IO.Path]::IsPathRooted($Path))
     {
-        $Path
+        $fullPath = $Path
     } else
     {
-        Join-Path $WorkspaceRoot $Path
+        $fullPath = Join-Path $WorkspaceRoot $Path
     }
 
     $resolvedPath = [System.IO.Path]::GetFullPath($fullPath)
@@ -316,15 +316,19 @@ function Show-WorkspaceIndex
     Write-Host "`nFiles:" -ForegroundColor Yellow
 
     $Index.Files | Sort-Object Path | ForEach-Object {
-        $status = if ($_.Moved)
-        { "[MOVED]"
+        if ($_.Moved)
+        {
+            $status = "[MOVED]"
         } else
-        { "[    ]"
+        {
+            $status = "[    ]"
         }
-        $color = if ($_.Moved)
-        { "Yellow"
+        if ($_.Moved)
+        {
+            $color = "Yellow"
         } else
-        { "White"
+        {
+            $color = "White"
         }
         Write-Host "$status $($_.Path)" -ForegroundColor $color
 
@@ -426,12 +430,12 @@ if (-not $Source -or -not $Destination)
 }
 
 # Resolve destination path
-$destPath = if ([System.IO.Path]::IsPathRooted($Destination))
+if ([System.IO.Path]::IsPathRooted($Destination))
 {
-    $Destination
+    $destPath = $Destination
 } else
 {
-    Join-Path $WorkspaceRoot $Destination
+    $destPath = Join-Path $WorkspaceRoot $Destination
 }
 
 # Validate destination is in workspace
@@ -447,12 +451,12 @@ $movedFiles = @()
 foreach ($sourcePattern in $Source)
 {
     # Resolve source path
-    $srcPath = if ([System.IO.Path]::IsPathRooted($sourcePattern))
+    if ([System.IO.Path]::IsPathRooted($sourcePattern))
     {
-        $sourcePattern
+        $srcPath = $sourcePattern
     } else
     {
-        Join-Path $WorkspaceRoot $sourcePattern
+        $srcPath = Join-Path $WorkspaceRoot $sourcePattern
     }
 
     # Validate source is in workspace
@@ -474,12 +478,12 @@ foreach ($sourcePattern in $Source)
     foreach ($file in $files)
     {
         # Calculate destination file path
-        $destFilePath = if (Test-Path $destPath -PathType Container)
+        if (Test-Path $destPath -PathType Container)
         {
-            Join-Path $destPath $file.Name
+            $destFilePath = Join-Path $destPath $file.Name
         } else
         {
-            $destPath
+            $destFilePath = $destPath
         }
 
         # Move the file

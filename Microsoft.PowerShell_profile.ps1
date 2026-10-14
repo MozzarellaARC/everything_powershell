@@ -1,14 +1,15 @@
-set-alias -name godot -value Godot_v4.6-dev4_win64
-set-alias -name godot-cli -value Godot_v4.6-dev4_win64_console
+set-alias -name godot -value gd
+set-alias -name godot-cli -value gdcli
 set-alias -name imgto -value imageto
 set-alias -name ff -value firefox
-set-alias -name img -value magick
-set-alias -name cc -value choco
 
-
-if ($PSStyle.OutputRendering -ne "ANSI")
+# $PSStyle is only available in PowerShell 7+
+if ($PSVersionTable.PSVersion.Major -ge 7)
 {
-    $PSStyle.OutputRendering = "PlainText"
+    if ($PSStyle.OutputRendering -ne "ANSI")
+    {
+        $PSStyle.OutputRendering = "PlainText"
+    }
 }
 
 
@@ -28,13 +29,16 @@ if ($PSStyle.OutputRendering -ne "ANSI")
 . "$PSScriptRoot\scripts\EnvPwsh.ps1"
 
 # Load Context Menu Override function
-. "$PSScriptRoot\scripts\WinApiOverride.ps1"
+. "$PSScriptRoot\scripts\WinapiOverride.ps1"
 
 # Initialize Headless Blender
 . "$PSScriptRoot\scripts\InitPwsh.ps1"
 
 # Batch Organization
-. "$PSScriptRoot\scripts\RePwsh.ps1"
+. "$PSScriptRoot\scripts\Repwsh.ps1"
 
 # Play Music
 . "$PSScriptRoot\scripts\PlayPwsh.ps1"
+
+# Recursively unpack archives
+. "$PSScriptRoot\Scripts\RecurseUnpack.ps1"
