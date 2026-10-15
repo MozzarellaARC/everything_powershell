@@ -142,7 +142,7 @@ context-override
 undo-context-override
 ```
 
-`context-override` changes a per-user Explorer registry key. `undo-context-override` removes it. `RecurseUnpack.ps1` is a standalone script that extracts archives under the current directory; inspect the target files before running it.
+`context-override` changes a per-user Explorer registry key. `undo-context-override` removes it. `RecurseUnpack.ps1` defines `Expand-ArchiveRecursive`, which extracts archives under the current directory (or `-Path`); inspect the target files before running it.
 
 ## License
 
