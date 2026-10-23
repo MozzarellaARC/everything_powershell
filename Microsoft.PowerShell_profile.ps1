@@ -3,6 +3,7 @@ set-alias -name godot-cli -value gdcli
 set-alias -name imgto -value imageto
 set-alias -name ff -value firefox
 set-alias -name rapid -value rapidee
+Set-Alias -Name flatten -Value Move-NestedFiles
 
 # Load opener functions
 . "$PSScriptRoot\scripts\OPwsh.ps1"
@@ -33,3 +34,6 @@ set-alias -name rapid -value rapidee
 
 # Recursively unpack archives
 . "$PSScriptRoot\Scripts\RecurseUnpack.ps1"
+
+# Load Flatten Nested Files function
+. "$PSScriptRoot\Scripts\FlattenPwsh.ps1"
