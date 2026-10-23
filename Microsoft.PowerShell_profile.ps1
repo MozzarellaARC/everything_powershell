@@ -2,16 +2,7 @@ set-alias -name godot -value gd
 set-alias -name godot-cli -value gdcli
 set-alias -name imgto -value imageto
 set-alias -name ff -value firefox
-
-# $PSStyle is only available in PowerShell 7+
-if ($PSVersionTable.PSVersion.Major -ge 7)
-{
-    if ($PSStyle.OutputRendering -ne "ANSI")
-    {
-        $PSStyle.OutputRendering = "PlainText"
-    }
-}
-
+set-alias -name rapid -value rapidee
 
 # Load opener functions
 . "$PSScriptRoot\scripts\OPwsh.ps1"
